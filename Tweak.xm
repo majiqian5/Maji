@@ -1,4 +1,4 @@
-// PetDFY Menu Plus — 0.2.0 长按桌宠弹偏好菜单（rootless fat · 2026-12-03）
+// PetDFY Menu Plus — 0.2.2 长按桌宠弹偏好菜单（rootless fat · 2026-12-03）
 // 注入 SpringBoard（与本体一致）。定位到桌宠视图后挂一个自定义长按手势，
 // 长按弹出偏好切换菜单；读写优先走本体已坐实 ivar，兜底 CFPreferences。
 // 不 hook 本体内部 selector，不依赖本体按钮 identifier。
@@ -154,17 +154,27 @@ static void ActCycleRoam(void) {
     PDAlert(@"自主活动", next);
 }
 
-static void ActCycleDoubleTap(void) {
-    NSArray *acts = @[@"menu", @"voice", @"chat"];
+static void ActCycleOutfit(void) {
+    NSArray *outfits = @[@"maid", @"cape", @"crew", @"sailor"];
+    NSDictionary *titles = @{@"maid": @"女仆装", @"cape": @"冬装", @"crew": @"店员装", @"sailor": @"JK 水手服"};
     id prefs = PDPrefs();
-    NSString *cur = PDKVCGet(prefs, @"doubleTapAction") ?: PDGetPref(@"DoubleTapAction", @"menu");
+    NSString *cur = PDKVCGet(prefs, @"outfit") ?: PDGetPref(@"Outfit", @"maid");
+    NSString *next = PDCycle(outfits, cur);
+    PDKVCSet(prefs, @"outfit", next); PDSetPref(@"Outfit", next);
+    PDAlert(@"换装", titles[next] ?: next);
+}
+
+static void ActCycleDoubleTap(void) {
+    NSArray *acts = @[@"none", @"voice", @"chat"];
+    id prefs = PDPrefs();
+    NSString *cur = PDKVCGet(prefs, @"doubleTapAction") ?: PDGetPref(@"DoubleTapAction", @"none");
     NSString *next = PDCycle(acts, cur);
     PDKVCSet(prefs, @"doubleTapAction", next); PDSetPref(@"DoubleTapAction", next);
     PDAlert(@"双击手势", next);
 }
 
 static void ActCycleLongPress(void) {
-    NSArray *acts = @[@"menu", @"voice", @"chat"];
+    NSArray *acts = @[@"menu", @"voice", @"chat", @"none"];
     id prefs = PDPrefs();
     NSString *cur = PDKVCGet(prefs, @"longPressAction") ?: PDGetPref(@"LongPressAction", @"menu");
     NSString *next = PDCycle(acts, cur);
@@ -182,8 +192,8 @@ static void ActResize(BOOL bigger) {
 }
 
 static void ActCycleTheme(void) {
-    NSArray *themes = @[@"dark", @"light"];
-    NSString *cur = PDGetPref(@"Theme", @"dark");
+    NSArray *themes = @[@"auto", @"dark", @"light"];
+    NSString *cur = PDGetPref(@"Theme", @"auto");
     NSString *next = PDCycle(themes, cur);
     PDSetPref(@"Theme", next);
     PDAlert(@"主题", next);
@@ -225,6 +235,7 @@ static UIAlertAction *PDAct(NSString *title, void (^handler)(void)) {
     [menu addAction:PDAct(@"声音",         ^{ ActToggleSound(); })];
     [menu addAction:PDAct(@"配色",         ^{ ActCycleScheme(); })];
     [menu addAction:PDAct(@"自主活动",     ^{ ActCycleRoam(); })];
+    [menu addAction:PDAct(@"换装",         ^{ ActCycleOutfit(); })];
     [menu addAction:PDAct(@"双击手势",     ^{ ActCycleDoubleTap(); })];
     [menu addAction:PDAct(@"长按手势",     ^{ ActCycleLongPress(); })];
     [menu addAction:PDAct(@"角色放大",     ^{ ActResize(YES); })];
@@ -269,7 +280,7 @@ static void PDAttachGesture(id pet) {
 // ========================== %ctor：启动后轮询挂载 ==========================
 %ctor {
     @autoreleasepool {
-        PDWriteProbeMarker(@"PetDFYMenuPlus 0.2.0 injected into SpringBoard");
+        PDWriteProbeMarker(@"PetDFYMenuPlus 0.2.2 injected into SpringBoard");
 
         for (int n = 0; n < 12; n++) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((1.5 * n + 1.5) * NSEC_PER_SEC)),

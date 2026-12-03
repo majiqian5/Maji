@@ -1,8 +1,8 @@
 Package: com.yourname.petdfymenoplus
 Name: PetDFY Menu Plus
-Version: 0.0.8
+Version: 0.2.2
 Architecture: iphoneos-arm64
-Description: PetDFY(大肥鱼) 功能菜单扩展 — rootless arm64，菜单动作与设备工具扩展分支。action 标识以真机日志为准。
+Description: PetDFY(大肥鱼) 长按桌宠弹偏好菜单 — 对齐 v25 RootHide 本体取值，含换装/手势/主题/大小/显隐/清历史。
 Maintainer: YourName
 Author: YourName
 Section: Tweaks
