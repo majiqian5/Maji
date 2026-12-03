@@ -1,0 +1,9 @@
+Package: com.rein.petdfyrootless
+Name: PetDFY rootless shim
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: hf805864818
+Author: hf805864818
+Section: Tweaks
+Description: arm64+arm64e rootless path shim (jbroot/rootfs) for PetDFY.
+Depends: ellekit | mobilesubstrate, firmware (>= 16.0)
