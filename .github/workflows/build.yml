@@ -1,4 +1,4 @@
-name: Build PetDFY Menu Plus
+name: Build PetDFY rootless shim
 
 on:
   push:
@@ -24,13 +24,16 @@ jobs:
           rm -rf "$HOME/theos/sdks"
           git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
 
-      - name: Build rootless deb
+      - name: Build rootless shim dylib
         run: |
           export THEOS="$HOME/theos"
           make package FINALPACKAGE=1
 
-      - name: Upload deb artifact
+      - name: Upload deb and dylib artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PetDFYMenuPlus-deb
-          path: packages/*.deb
+          name: petdfyrootless-shim
+          path: |
+            packages/*
+            .theos/obj/libpetdfyrootless.dylib
+            .theos/obj/**/*.dylib
