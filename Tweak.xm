@@ -145,6 +145,10 @@ static NSArray *PDAllActions(void) {
 
 static void PDHandleAction(NSString *act, id owner);
 
+// 前向声明：日志/落盘助手定义在文件尾部探测段
+static void PDWriteProbeMarker(NSString *msg);
+static void PDLogLine(NSString *line);
+
 // ========================== UI 小工具 ==========================
 static void PDAlert(NSString *title, NSString *msg) {
     UIAlertController *a = [UIAlertController alertControllerWithTitle:title message:msg
@@ -232,10 +236,6 @@ static void PDExecTool(NSString *tool, NSDictionary *args) {
         PDAlert(@"设备工具", @"executeTool: 未找到（待确认）");
     }
 }
-
-// 前向声明：日志/落盘助手定义在文件尾部探测段
-static void PDWriteProbeMarker(NSString *msg);
-static void PDLogLine(NSString *line);
 
 // ============================================================
 // hook: hoverPressed: —— 拦截动作并分发
