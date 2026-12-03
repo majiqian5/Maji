@@ -513,28 +513,6 @@ static void PDHandleAction(NSString *act, id owner) {
 // ============================================================
 // %ctor —— 运行时探测
 // ============================================================
-static void PDProbeSelector(Class cls, NSString *selName) {
-    SEL sel = NSSelectorFromString(selName);
-    Method m = cls ? class_getInstanceMethod(cls, sel) : NULL;
-    if (m) {
-        NSLog(@"[PetDFYMenuPlus]   ✅ -[%@ %@] encoding=%s", NSStringFromClass(cls), selName,
-              method_getTypeEncoding(m) ?: "?");
-        return;
-    }
-    Class meta = cls ? object_getClass((id)cls) : Nil;
-    Method cm = meta ? class_getInstanceMethod(meta, sel) : NULL;
-    if (cm) {
-        NSLog(@"[PetDFYMenuPlus]   ✅ +[%@ %@] encoding=%s", NSStringFromClass(cls), selName,
-              method_getTypeEncoding(cm) ?: "?");
-    } else {
-        NSLog(@"[PetDFYMenuPlus]   ❌ [%@ %@] 不存在", NSStringFromClass(cls), selName);
-    }
-}
-static void PDProbeIvar(Class cls, NSString *ivarName) {
-    Ivar iv = cls ? class_getInstanceVariable(cls, [ivarName UTF8String]) : NULL;
-    NSLog(@"[PetDFYMenuPlus]   %@ ivar %@ on %@", iv ? @"✅" : @"❌", ivarName, NSStringFromClass(cls));
-}
-
 // 注入落盘标志：SpringBoard 进程身份运行，尝试多个 rootless 可写目录
 static void PDWriteProbeMarker(NSString *msg) {
     NSArray *paths = @[@"/var/mobile/petdfy_mp_probe.txt",
@@ -557,24 +535,54 @@ static void PDWriteProbeMarker(NSString *msg) {
     }
 }
 
+// 同时打系统日志并落盘到标志文件（手机端 cat 文件即可回收探测结果）
+static void PDLogLine(NSString *line) {
+    NSLog(@"[PetDFYMenuPlus] %@", line);
+    PDWriteProbeMarker(line);
+}
+
+static void PDProbeSelector(Class cls, NSString *selName) {
+    SEL sel = NSSelectorFromString(selName);
+    Method m = cls ? class_getInstanceMethod(cls, sel) : NULL;
+    if (m) {
+        PDLogLine([NSString stringWithFormat:@"✅ -[%@ %@] encoding=%s",
+                   NSStringFromClass(cls), selName, method_getTypeEncoding(m) ?: "?"]);
+        return;
+    }
+    Class meta = cls ? object_getClass((id)cls) : Nil;
+    Method cm = meta ? class_getInstanceMethod(meta, sel) : NULL;
+    if (cm) {
+        PDLogLine([NSString stringWithFormat:@"✅ +[%@ %@] encoding=%s",
+                   NSStringFromClass(cls), selName, method_getTypeEncoding(cm) ?: "?"]);
+    } else {
+        PDLogLine([NSString stringWithFormat:@"❌ [%@ %@] 不存在",
+                   NSStringFromClass(cls), selName]);
+    }
+}
+static void PDProbeIvar(Class cls, NSString *ivarName) {
+    Ivar iv = cls ? class_getInstanceVariable(cls, [ivarName UTF8String]) : NULL;
+    PDLogLine([NSString stringWithFormat:@"%@ ivar %@ on %@",
+               iv ? @"✅" : @"❌", ivarName, NSStringFromClass(cls)]);
+}
+
 %ctor {
     @autoreleasepool {
         PDWriteProbeMarker(@"PetDFYMenuPlus injected into SpringBoard");
         Class owner = PDFindHoverOwner();
-        NSLog(@"[PetDFYMenuPlus] === 运行时探测开始 ===");
-        NSLog(@"[PetDFYMenuPlus] hoverButtons/hoverActions ivar 持有类 = %@",
-              owner ? NSStringFromClass(owner) : @"NOT FOUND");
+        PDLogLine(@"=== 运行时探测开始 ===");
+        PDLogLine([NSString stringWithFormat:@"hoverButtons/hoverActions ivar 持有类 = %@",
+                   owner ? NSStringFromClass(owner) : @"NOT FOUND"]);
 
         Class ov = %c(PDOverlayController);
         Class pv = %c(PDPetView);
         Class pp = %c(PDPreferences);
         Class ai = %c(PDAIPetRuntime);
         Class svc = %c(PDChatService);
-        NSLog(@"[PetDFYMenuPlus] 类存在性: PDOverlayController=%@ PDPetView=%@ PDPreferences=%@ PDAIPetRuntime=%@ PDChatService=%@",
-              ov ? @"YES" : @"NO", pv ? @"YES" : @"NO", pp ? @"YES" : @"NO",
-              ai ? @"YES" : @"NO", svc ? @"YES" : @"NO");
+        PDLogLine([NSString stringWithFormat:@"类存在性: PDOverlayController=%@ PDPetView=%@ PDPreferences=%@ PDAIPetRuntime=%@ PDChatService=%@",
+                   ov ? @"YES" : @"NO", pv ? @"YES" : @"NO", pp ? @"YES" : @"NO",
+                   ai ? @"YES" : @"NO", svc ? @"YES" : @"NO"]);
 
-        NSLog(@"[PetDFYMenuPlus] -- 关键 selector --");
+        PDLogLine(@"-- 关键 selector --");
         PDProbeSelector(ov, @"hoverPressed:");
         PDProbeSelector(ov, @"hoverIcon:label:action:");
         PDProbeSelector(ov, @"updateVisibility");
@@ -586,7 +594,7 @@ static void PDWriteProbeMarker(NSString *msg) {
         PDProbeSelector(%c(PDDeviceNativeExecutor), @"clean_workspace");
         PDProbeSelector(%c(PDNative_AppManager), @"killApp:error:");
 
-        NSLog(@"[PetDFYMenuPlus] -- 关键 ivar --");
+        PDLogLine(@"-- 关键 ivar --");
         PDProbeIvar(ov, @"_hoverButtons");
         PDProbeIvar(ov, @"_hoverActions");
         PDProbeIvar(pp, @"_soundEnabled");
@@ -600,7 +608,7 @@ static void PDWriteProbeMarker(NSString *msg) {
         PDProbeIvar(ai, @"_touchEnabled");
         PDProbeIvar(ai, @"_service");
         PDProbeIvar(svc, @"_mutableHistory");
-        NSLog(@"[PetDFYMenuPlus] === 探测结束，日志发回即可定稿 ===");
+        PDLogLine(@"=== 探测结束 ===");
         PDWriteProbeMarker(@"probe finished");
     }
 }
