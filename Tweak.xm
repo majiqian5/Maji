@@ -535,8 +535,31 @@ static void PDProbeIvar(Class cls, NSString *ivarName) {
     NSLog(@"[PetDFYMenuPlus]   %@ ivar %@ on %@", iv ? @"✅" : @"❌", ivarName, NSStringFromClass(cls));
 }
 
+// 注入落盘标志：SpringBoard 进程身份运行，尝试多个 rootless 可写目录
+static void PDWriteProbeMarker(NSString *msg) {
+    NSArray *paths = @[@"/var/mobile/petdfy_mp_probe.txt",
+                       @"/var/jb/var/mobile/petdfy_mp_probe.txt"];
+    NSDateFormatter *f = [[NSDateFormatter alloc] init];
+    f.dateFormat = @"yyyy-MM-dd HH:mm:ss";
+    NSString *line = [NSString stringWithFormat:@"[%@] %@\n", [f stringFromDate:[NSDate date]], msg];
+    for (NSString *p in paths) {
+        @try {
+            NSFileManager *fm = [NSFileManager defaultManager];
+            if (![fm fileExistsAtPath:p]) {
+                [line writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:nil];
+            } else {
+                NSFileHandle *h = [NSFileHandle fileHandleForWritingAtPath:p];
+                [h seekToEndOfFile];
+                [h writeData:[line dataUsingEncoding:NSUTF8StringEncoding]];
+                [h closeFile];
+            }
+        } @catch (NSException *e) {}
+    }
+}
+
 %ctor {
     @autoreleasepool {
+        PDWriteProbeMarker(@"PetDFYMenuPlus injected into SpringBoard");
         Class owner = PDFindHoverOwner();
         NSLog(@"[PetDFYMenuPlus] === 运行时探测开始 ===");
         NSLog(@"[PetDFYMenuPlus] hoverButtons/hoverActions ivar 持有类 = %@",
@@ -578,5 +601,6 @@ static void PDProbeIvar(Class cls, NSString *ivarName) {
         PDProbeIvar(ai, @"_service");
         PDProbeIvar(svc, @"_mutableHistory");
         NSLog(@"[PetDFYMenuPlus] === 探测结束，日志发回即可定稿 ===");
+        PDWriteProbeMarker(@"probe finished");
     }
 }
