@@ -20,9 +20,8 @@ jobs:
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
 
       - name: Build rootless deb
-        env:
-          THEOS: $HOME/theos
         run: |
+          export THEOS="$HOME/theos"
           make package FINALPACKAGE=1
 
       - name: Upload deb artifact
