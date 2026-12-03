@@ -1,0 +1,2613 @@
+{
+ "PDAssetManager": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_ready",
+    "type": "B"
+   },
+   {
+    "name": "_active",
+    "type": "B"
+   },
+   {
+    "name": "_busy",
+    "type": "B"
+   },
+   {
+    "name": "_state",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_readyHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_willChangeHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_queue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_url",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_retry",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_attemptedKey",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_request",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_helper",
+    "type": "@\"PDVoiceServiceConnection\""
+   },
+   {
+    "name": "_generation",
+    "type": "Q"
+   }
+  ]
+ },
+ "PDWindow": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_pdAllowsKey",
+    "type": "B"
+   }
+  ]
+ },
+ "PDHostRootView": {
+  "superclass": "thlist",
+  "ivars": []
+ },
+ "PDRootController": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_owner",
+    "type": "@\"PDOverlayController\""
+   }
+  ]
+ },
+ "PDOverlayController": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_started",
+    "type": "B"
+   },
+   {
+    "name": "_pendingEntrance",
+    "type": "B"
+   },
+   {
+    "name": "_lastAvoidingKeyboard",
+    "type": "B"
+   },
+   {
+    "name": "_window",
+    "type": "@\"PDWindow\""
+   },
+   {
+    "name": "_root",
+    "type": "@\"PDRootController\""
+   },
+   {
+    "name": "_pet",
+    "type": "@\"PDPetView\""
+   },
+   {
+    "name": "_preferences",
+    "type": "@\"PDPreferences\""
+   },
+   {
+    "name": "_assets",
+    "type": "@\"PDAssetManager\""
+   },
+   {
+    "name": "_monitor",
+    "type": "@\"NSTimer\""
+   },
+   {
+    "name": "_backlightController",
+    "type": "@"
+   },
+   {
+    "name": "_orientationMonitor",
+    "type": "@\"PDActiveInterfaceOrientationMonitor\""
+   },
+   {
+    "name": "_keyboardMonitor",
+    "type": "@\"PDKeyboardMonitor\""
+   },
+   {
+    "name": "_lastPetSize",
+    "type": "d"
+   },
+   {
+    "name": "_lastBottom",
+    "type": "d"
+   },
+   {
+    "name": "_lastSafeTop",
+    "type": "d"
+   },
+   {
+    "name": "_loadedAppearance",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_lastError",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_hoverButtons",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_hoverActions",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_ai",
+    "type": "@\"PDAIPetRuntime\""
+   },
+   {
+    "name": "_chatController",
+    "type": "@\"PDChatController\""
+   },
+   {
+    "name": "_previousKeyWindow",
+    "type": "@\"UIWindow\""
+   },
+   {
+    "name": "_hoverButtonDiameter",
+    "type": "d"
+   },
+   {
+    "name": "_hoverDismissBlock",
+    "type": "@?"
+   },
+   {
+    "name": "_lastSize",
+    "type": "{CGSize=\"width\"d\"height\"d}"
+   },
+   {
+    "name": "_keyboardAnimation",
+    "type": "{?=\"active\"B\"started\"d\"sampledAt\"d\"duration\"d\"from\"{?=\"scale\"d\"floorY\"d}\"to\"{?=\"scale\"d\"floorY\"d}\"velocity\"{?=\"scale\"d\"floorY\"d}}"
+   }
+  ]
+ },
+ "PDActiveInterfaceOrientationMonitor": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_registeredAsObserver",
+    "type": "B"
+   },
+   {
+    "name": "_activeInterfaceOrientation",
+    "type": "q"
+   },
+   {
+    "name": "_changeHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_springBoardApplication",
+    "type": "@"
+   }
+  ]
+ },
+ "PDInteractionView": {
+  "superclass": "thlist",
+  "ivars": [
+   {
+    "name": "_pet",
+    "type": "@\"PDPetView\""
+   }
+  ]
+ },
+ "PDPetView": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_interactionEnabled",
+    "type": "B"
+   },
+   {
+    "name": "_stroking",
+    "type": "B"
+   },
+   {
+    "name": "_layoutAnimating",
+    "type": "B"
+   },
+   {
+    "name": "_hasLastBubblePosition",
+    "type": "B"
+   },
+   {
+    "name": "_hasLastHoverPosition",
+    "type": "B"
+   },
+   {
+    "name": "_tapEligible",
+    "type": "B"
+   },
+   {
+    "name": "_menuPressActive",
+    "type": "B"
+   },
+   {
+    "name": "_renderer",
+    "type": "@\"WNRenderer\""
+   },
+   {
+    "name": "_doubleTapAction",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_longPressAction",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_gestureActionHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_activeFPS",
+    "type": "q"
+   },
+   {
+    "name": "_frameHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_beforeFrameHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_hoverHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_bubblePositionHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_hoverPositionHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_interactionView",
+    "type": "@\"UIView\""
+   },
+   {
+    "name": "_activeTouch",
+    "type": "@\"UITouch\""
+   },
+   {
+    "name": "_interactionMask",
+    "type": "@\"CAShapeLayer\""
+   },
+   {
+    "name": "_lastHoverReach",
+    "type": "d"
+   },
+   {
+    "name": "_singleTapRecognizer",
+    "type": "@\"UITapGestureRecognizer\""
+   },
+   {
+    "name": "_doubleTapRecognizer",
+    "type": "@\"UITapGestureRecognizer\""
+   },
+   {
+    "name": "_longPressRecognizer",
+    "type": "@\"UILongPressGestureRecognizer\""
+   },
+   {
+    "name": "_lastBubblePosition",
+    "type": "{CGPoint=\"x\"d\"y\"d}"
+   },
+   {
+    "name": "_lastHoverPosition",
+    "type": "{CGPoint=\"x\"d\"y\"d}"
+   },
+   {
+    "name": "_lastHoverViewport",
+    "type": "{CGSize=\"width\"d\"height\"d}"
+   }
+  ]
+ },
+ "PDVoice": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_busy",
+    "type": "B"
+   },
+   {
+    "name": "_node",
+    "type": "@\"AVAudioPlayerNode\""
+   }
+  ]
+ },
+ "PDSoundPlayer": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_speechPlaying",
+    "type": "B"
+   },
+   {
+    "name": "_sessionChanged",
+    "type": "B"
+   },
+   {
+    "name": "_enabled",
+    "type": "B"
+   },
+   {
+    "name": "_visible",
+    "type": "B"
+   },
+   {
+    "name": "_unlocked",
+    "type": "B"
+   },
+   {
+    "name": "_interrupted",
+    "type": "B"
+   },
+   {
+    "name": "_voiceInputActive",
+    "type": "B"
+   },
+   {
+    "name": "_audioQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_engine",
+    "type": "@\"AVAudioEngine\""
+   },
+   {
+    "name": "_format",
+    "type": "@\"AVAudioFormat\""
+   },
+   {
+    "name": "_voices",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_previousCategory",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_previousCategoryOptions",
+    "type": "Q"
+   },
+   {
+    "name": "_pan",
+    "type": "d"
+   },
+   {
+    "name": "_speechNode",
+    "type": "@\"AVAudioPlayerNode\""
+   },
+   {
+    "name": "_speechFormat",
+    "type": "@\"AVAudioFormat\""
+   },
+   {
+    "name": "_speechFile",
+    "type": "@\"AVAudioFile\""
+   },
+   {
+    "name": "_speechURL",
+    "type": "@\"NSURL\""
+   },
+   {
+    "name": "_speechCompletion",
+    "type": "@?"
+   },
+   {
+    "name": "_speechGeneration",
+    "type": "Q"
+   }
+  ]
+ },
+ "PDDoubaoSSEDecoder": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_complete",
+    "type": "B"
+   },
+   {
+    "name": "_afterCR",
+    "type": "B"
+   },
+   {
+    "name": "_error",
+    "type": "@\"NSError\""
+   },
+   {
+    "name": "_line",
+    "type": "@\"NSMutableData\""
+   },
+   {
+    "name": "_event",
+    "type": "@\"NSMutableData\""
+   },
+   {
+    "name": "_audio",
+    "type": "@\"NSMutableData\""
+   }
+  ]
+ },
+ "PDDoubaoTTS": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_cancelled",
+    "type": "B"
+   },
+   {
+    "name": "_configuration",
+    "type": "@\"NSURLSessionConfiguration\""
+   },
+   {
+    "name": "_session",
+    "type": "@\"NSURLSession\""
+   },
+   {
+    "name": "_decoder",
+    "type": "@\"PDDoubaoSSEDecoder\""
+   },
+   {
+    "name": "_completion",
+    "type": "@?"
+   },
+   {
+    "name": "_failure",
+    "type": "@\"NSError\""
+   }
+  ]
+ },
+ "PDReplySpeech": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_busy",
+    "type": "B"
+   },
+   {
+    "name": "_sessionConfiguration",
+    "type": "@\"NSURLSessionConfiguration\""
+   },
+   {
+    "name": "_play",
+    "type": "@?"
+   },
+   {
+    "name": "_stop",
+    "type": "@?"
+   },
+   {
+    "name": "_completion",
+    "type": "@?"
+   },
+   {
+    "name": "_client",
+    "type": "@\"PDDoubaoTTS\""
+   },
+   {
+    "name": "_segments",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_key",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_speaker",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_instruction",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_generation",
+    "type": "Q"
+   },
+   {
+    "name": "_index",
+    "type": "Q"
+   },
+   {
+    "name": "_options",
+    "type": "{?=\"pitch\"q\"speechRate\"q\"loudnessRate\"q}"
+   }
+  ]
+ },
+ "PDChatPassthroughView": {
+  "superclass": "thlist",
+  "ivars": []
+ },
+ "PDSpeechBubbleView": {
+  "superclass": "thlist",
+  "ivars": [
+   {
+    "name": "_tail",
+    "type": "B"
+   },
+   {
+    "name": "_drawnTail",
+    "type": "B"
+   },
+   {
+    "name": "_outline",
+    "type": "@\"CAShapeLayer\""
+   },
+   {
+    "name": "_unit",
+    "type": "d"
+   },
+   {
+    "name": "_tailX",
+    "type": "d"
+   },
+   {
+    "name": "_drawnUnit",
+    "type": "d"
+   },
+   {
+    "name": "_drawnTailX",
+    "type": "d"
+   },
+   {
+    "name": "_drawnSize",
+    "type": "{CGSize=\"width\"d\"height\"d}"
+   }
+  ]
+ },
+ "PDComposerTextView": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_multiline",
+    "type": "B"
+   },
+   {
+    "name": "_placeholder",
+    "type": "@\"UILabel\""
+   },
+   {
+    "name": "_unit",
+    "type": "d"
+   },
+   {
+    "name": "_imagePasteHandler",
+    "type": "@?"
+   }
+  ]
+ },
+ "PDChatController": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_turnBusy",
+    "type": "B"
+   },
+   {
+    "name": "_optionsVisible",
+    "type": "B"
+   },
+   {
+    "name": "_preparingImages",
+    "type": "B"
+   },
+   {
+    "name": "_returnSends",
+    "type": "B"
+   },
+   {
+    "name": "_busy",
+    "type": "B"
+   },
+   {
+    "name": "_closed",
+    "type": "B"
+   },
+   {
+    "name": "_talkSound",
+    "type": "B"
+   },
+   {
+    "name": "_usingDoubao",
+    "type": "B"
+   },
+   {
+    "name": "_pendingDictation",
+    "type": "B"
+   },
+   {
+    "name": "_dictationManualSend",
+    "type": "B"
+   },
+   {
+    "name": "_dictationScrollPending",
+    "type": "B"
+   },
+   {
+    "name": "_keyboardFocusHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_talkHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_sendHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_answerHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_confirmationShownHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_actionsHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_bodyBusyProvider",
+    "type": "@?"
+   },
+   {
+    "name": "_soundEnabledProvider",
+    "type": "@?"
+   },
+   {
+    "name": "_queue",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_current",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_beat",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_optionButtons",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_beatIndex",
+    "type": "q"
+   },
+   {
+    "name": "_anchorIndex",
+    "type": "Q"
+   },
+   {
+    "name": "_bubbleSize",
+    "type": "d"
+   },
+   {
+    "name": "_fontSize",
+    "type": "d"
+   },
+   {
+    "name": "_bubbleSpeed",
+    "type": "d"
+   },
+   {
+    "name": "_images",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_imageButtons",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_imageTray",
+    "type": "@\"UIView\""
+   },
+   {
+    "name": "_inputBubble",
+    "type": "@\"PDSpeechBubbleView\""
+   },
+   {
+    "name": "_replyBubble",
+    "type": "@\"PDSpeechBubbleView\""
+   },
+   {
+    "name": "_userBubbles",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_inputFrame",
+    "type": "@\"UIView\""
+   },
+   {
+    "name": "_inputOutline",
+    "type": "@\"CAShapeLayer\""
+   },
+   {
+    "name": "_composer",
+    "type": "@\"PDComposerTextView\""
+   },
+   {
+    "name": "_sendButton",
+    "type": "@\"UIButton\""
+   },
+   {
+    "name": "_closeButton",
+    "type": "@\"UIButton\""
+   },
+   {
+    "name": "_replyScroll",
+    "type": "@\"UIScrollView\""
+   },
+   {
+    "name": "_replyLabel",
+    "type": "@\"UILabel\""
+   },
+   {
+    "name": "_dots",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_revealTimer",
+    "type": "@\"NSTimer\""
+   },
+   {
+    "name": "_dismissTimer",
+    "type": "@\"NSTimer\""
+   },
+   {
+    "name": "_dismissHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_answer",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_shownLength",
+    "type": "Q"
+   },
+   {
+    "name": "_shownConfirmationID",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_speech",
+    "type": "@\"PDReplySpeech\""
+   },
+   {
+    "name": "_speechSettings",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_unit",
+    "type": "d"
+   },
+   {
+    "name": "_dictationRequest",
+    "type": "Q"
+   },
+   {
+    "name": "_dictationAudioLease",
+    "type": "Q"
+   },
+   {
+    "name": "_dictation",
+    "type": "@\"PDCloudVoiceInput\""
+   },
+   {
+    "name": "_dictationPrefix",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_dictationSuffix",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_dictationPlaceholder",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_dictationReveal",
+    "type": "@\"PDVoiceTextReveal\""
+   },
+   {
+    "name": "_dictationRevealTimer",
+    "type": "@\"NSTimer\""
+   },
+   {
+    "name": "_anchorPoint",
+    "type": "{CGPoint=\"x\"d\"y\"d}"
+   },
+   {
+    "name": "_confirmationAnchor",
+    "type": "{CGPoint=\"x\"d\"y\"d}"
+   },
+   {
+    "name": "_keyboardFrame",
+    "type": "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}"
+   }
+  ]
+ },
+ "PDCloudVoiceInput": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_workQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_captureQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_timer",
+    "type": "@\"NSObject<OS_dispatch_source>\""
+   },
+   {
+    "name": "_audioQueue",
+    "type": "^{OpaqueAudioQueue=}"
+   },
+   {
+    "name": "_epoch",
+    "type": "AQ"
+   },
+   {
+    "name": "_acceptAudio",
+    "type": "AB"
+   },
+   {
+    "name": "_runEpoch",
+    "type": "Q"
+   },
+   {
+    "name": "_running",
+    "type": "B"
+   },
+   {
+    "name": "_stopping",
+    "type": "B"
+   },
+   {
+    "name": "_drainingCapture",
+    "type": "B"
+   },
+   {
+    "name": "_captureStarted",
+    "type": "B"
+   },
+   {
+    "name": "_sessionChanged",
+    "type": "B"
+   },
+   {
+    "name": "_noiseFloor",
+    "type": "d"
+   },
+   {
+    "name": "_recordedAt",
+    "type": "d"
+   },
+   {
+    "name": "_lastSpeechAt",
+    "type": "d"
+   },
+   {
+    "name": "_lastAudioAt",
+    "type": "d"
+   },
+   {
+    "name": "_stoppingAt",
+    "type": "d"
+   },
+   {
+    "name": "_recognizedText",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_previousCategory",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_previousMode",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_previousOptions",
+    "type": "Q"
+   },
+   {
+    "name": "_service",
+    "type": "@\"PDVoiceServiceConnection\""
+   },
+   {
+    "name": "_active",
+    "type": "B"
+   },
+   {
+    "name": "_finishing",
+    "type": "B"
+   },
+   {
+    "name": "_transcript",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_startError",
+    "type": "@\"NSError\""
+   },
+   {
+    "name": "_textHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_stateHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_completionHandler",
+    "type": "@?"
+   }
+  ]
+ },
+ "PDVoiceServiceConnection": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_stopped",
+    "type": "B"
+   },
+   {
+    "name": "_finalReceived",
+    "type": "B"
+   },
+   {
+    "name": "_ready",
+    "type": "B"
+   },
+   {
+    "name": "_assetOperation",
+    "type": "B"
+   },
+   {
+    "name": "_pid",
+    "type": "i"
+   },
+   {
+    "name": "_eventHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_queue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_channel",
+    "type": "@\"NSObject<OS_dispatch_io>\""
+   },
+   {
+    "name": "_processSource",
+    "type": "@\"NSObject<OS_dispatch_source>\""
+   },
+   {
+    "name": "_input",
+    "type": "@\"NSMutableData\""
+   },
+   {
+    "name": "_pendingBytes",
+    "type": "Q"
+   }
+  ]
+ },
+ "PDChatService": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_busy",
+    "type": "B"
+   },
+   {
+    "name": "_wakePending",
+    "type": "B"
+   },
+   {
+    "name": "_maintainingData",
+    "type": "B"
+   },
+   {
+    "name": "_historyURL",
+    "type": "@\"NSURL\""
+   },
+   {
+    "name": "_stateProvider",
+    "type": "@?"
+   },
+   {
+    "name": "_toolHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_deviceToolHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_turnStateHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_interruptionHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_historyClearedHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_mutableHistory",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_pendingEvents",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_pendingAttachments",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_dataDirectory",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_session",
+    "type": "@\"NSURLSession\""
+   },
+   {
+    "name": "_task",
+    "type": "@\"NSURLSessionDataTask\""
+   },
+   {
+    "name": "_storageQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_memory",
+    "type": "@\"PDAIMemory\""
+   },
+   {
+    "name": "_calls",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_toolMedia",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_refusedImages",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_callIndex",
+    "type": "Q"
+   },
+   {
+    "name": "_round",
+    "type": "Q"
+   },
+   {
+    "name": "_generation",
+    "type": "Q"
+   },
+   {
+    "name": "_lastMaintenanceID",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_contextStart",
+    "type": "Q"
+   },
+   {
+    "name": "_handoffFile",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_handoffText",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_lastStampDay",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_lastText",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_legacyCompletion",
+    "type": "@?"
+   }
+  ]
+ },
+ "PDAIMemory": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_root",
+    "type": "@\"NSString\""
+   }
+  ]
+ },
+ "PDAIAlarms": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_file",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_alarms",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_next",
+    "type": "Q"
+   }
+  ]
+ },
+ "PDAIPetRuntime": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_visible",
+    "type": "B"
+   },
+   {
+    "name": "_confirmationShown",
+    "type": "B"
+   },
+   {
+    "name": "_touchWoke",
+    "type": "B"
+   },
+   {
+    "name": "_touchEnabled",
+    "type": "B"
+   },
+   {
+    "name": "_configured",
+    "type": "B"
+   },
+   {
+    "name": "_baseSound",
+    "type": "B"
+   },
+   {
+    "name": "_quietSound",
+    "type": "B"
+   },
+   {
+    "name": "_service",
+    "type": "@\"PDChatService\""
+   },
+   {
+    "name": "_motion",
+    "type": "@\"WNMotion\""
+   },
+   {
+    "name": "_presentationHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_turnHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_preferencesHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_devicePreparationHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_deviceTools",
+    "type": "@\"PDDeviceTools\""
+   },
+   {
+    "name": "_alarms",
+    "type": "@\"PDAIAlarms\""
+   },
+   {
+    "name": "_actions",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_activeAction",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_walkID",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_user",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_displayedAppearance",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_botAppearance",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_pendingFigureEvent",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_figureUntil",
+    "type": "d"
+   },
+   {
+    "name": "_actionUntil",
+    "type": "d"
+   },
+   {
+    "name": "_walkUntil",
+    "type": "d"
+   },
+   {
+    "name": "_sayUntil",
+    "type": "d"
+   },
+   {
+    "name": "_touchUntil",
+    "type": "d"
+   },
+   {
+    "name": "_confirmUntil",
+    "type": "d"
+   },
+   {
+    "name": "_walkCompletion",
+    "type": "@?"
+   },
+   {
+    "name": "_touch",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_touchMode",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_baseRoam",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_quietRoam",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_touchCustom",
+    "type": "@\"NSSet\""
+   },
+   {
+    "name": "_ask",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_confirmation",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_pendingSettings",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_confirmCompletion",
+    "type": "@?"
+   },
+   {
+    "name": "_quietUntil",
+    "type": "d"
+   },
+   {
+    "name": "_bubbleSpeed",
+    "type": "d"
+   },
+   {
+    "name": "_heartbeatMinutes",
+    "type": "d"
+   },
+   {
+    "name": "_lastActivity",
+    "type": "d"
+   },
+   {
+    "name": "_lastFire",
+    "type": "d"
+   },
+   {
+    "name": "_nextHeartbeat",
+    "type": "d"
+   },
+   {
+    "name": "_idleTicks",
+    "type": "Q"
+   }
+  ]
+ },
+ "PDPreferences": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_enabled",
+    "type": "B"
+   },
+   {
+    "name": "_interactive",
+    "type": "B"
+   },
+   {
+    "name": "_responsive",
+    "type": "B"
+   },
+   {
+    "name": "_soundEnabled",
+    "type": "B"
+   },
+   {
+    "name": "_stroking",
+    "type": "B"
+   },
+   {
+    "name": "_keyboardAvoidanceEnabled",
+    "type": "B"
+   },
+   {
+    "name": "_size",
+    "type": "d"
+   },
+   {
+    "name": "_bottomInset",
+    "type": "d"
+   },
+   {
+    "name": "_keyboardAvoidanceExtra",
+    "type": "d"
+   },
+   {
+    "name": "_framesPerSecond",
+    "type": "q"
+   },
+   {
+    "name": "_scheme",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_outfit",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_roam",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_doubleTapAction",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_longPressAction",
+    "type": "@\"NSString\""
+   }
+  ]
+ },
+ "PDLocalizationBundle": {
+  "superclass": "",
+  "ivars": []
+ },
+ "WNMotion": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "p",
+    "type": "?"
+   },
+   {
+    "name": "time",
+    "type": "d"
+   },
+   {
+    "name": "scale",
+    "type": "d"
+   },
+   {
+    "name": "floorY",
+    "type": "d"
+   },
+   {
+    "name": "width",
+    "type": "d"
+   },
+   {
+    "name": "height",
+    "type": "d"
+   },
+   {
+    "name": "strokeAcc",
+    "type": "d"
+   },
+   {
+    "name": "petCool",
+    "type": "d"
+   },
+   {
+    "name": "pointerX",
+    "type": "d"
+   },
+   {
+    "name": "pointerY",
+    "type": "d"
+   },
+   {
+    "name": "pointerVX",
+    "type": "d"
+   },
+   {
+    "name": "pressX",
+    "type": "d"
+   },
+   {
+    "name": "pressY",
+    "type": "d"
+   },
+   {
+    "name": "pressT",
+    "type": "d"
+   },
+   {
+    "name": "pressing",
+    "type": "B"
+   },
+   {
+    "name": "pointerInside",
+    "type": "B"
+   },
+   {
+    "name": "freeGround",
+    "type": "B"
+   },
+   {
+    "name": "randomState",
+    "type": "I"
+   },
+   {
+    "name": "_enteringFromTop",
+    "type": "B"
+   },
+   {
+    "name": "_responsiveInteraction",
+    "type": "B"
+   },
+   {
+    "name": "_thinking",
+    "type": "B"
+   },
+   {
+    "name": "_thoughtShown",
+    "type": "B"
+   },
+   {
+    "name": "_tearNumber",
+    "type": "i"
+   },
+   {
+    "name": "_mode",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_expression",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_faceName",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_face",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_frame",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_transform",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_pulse",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_events",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_particles",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_samples",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_soundEvents",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_eyeCur",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_eyePrev",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_eyeDims",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_eyeSig",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_airKind",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_roamMode",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_roamHoldUntil",
+    "type": "d"
+   },
+   {
+    "name": "_snoreSeconds",
+    "type": "d"
+   },
+   {
+    "name": "_groupTilt",
+    "type": "@?"
+   },
+   {
+    "name": "_faces",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_walkWord",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_walkIdentifier",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_lastPointerTime",
+    "type": "d"
+   },
+   {
+    "name": "_lastAction",
+    "type": "@\"NSString\""
+   }
+  ]
+ },
+ "WNSpring": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "x",
+    "type": "d"
+   },
+   {
+    "name": "v",
+    "type": "d"
+   },
+   {
+    "name": "k",
+    "type": "d"
+   },
+   {
+    "name": "c",
+    "type": "d"
+   },
+   {
+    "name": "limit",
+    "type": "d"
+   }
+  ]
+ },
+ "WNPreparedDeformer": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "parent",
+    "type": "@\"WNPreparedDeformer\""
+   },
+   {
+    "name": "rotation",
+    "type": "B"
+   },
+   {
+    "name": "active",
+    "type": "B"
+   },
+   {
+    "name": "px",
+    "type": "d"
+   },
+   {
+    "name": "py",
+    "type": "d"
+   },
+   {
+    "name": "sx",
+    "type": "d"
+   },
+   {
+    "name": "sy",
+    "type": "d"
+   },
+   {
+    "name": "tx",
+    "type": "d"
+   },
+   {
+    "name": "ty",
+    "type": "d"
+   },
+   {
+    "name": "cosine",
+    "type": "d"
+   },
+   {
+    "name": "sine",
+    "type": "d"
+   },
+   {
+    "name": "x0",
+    "type": "d"
+   },
+   {
+    "name": "y0",
+    "type": "d"
+   },
+   {
+    "name": "width",
+    "type": "d"
+   },
+   {
+    "name": "height",
+    "type": "d"
+   },
+   {
+    "name": "warp",
+    "type": "@?"
+   }
+  ]
+ },
+ "WNLiveRig": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "lastT",
+    "type": "d"
+   },
+   {
+    "name": "prevTilt",
+    "type": "d"
+   },
+   {
+    "name": "prevYaw",
+    "type": "d"
+   },
+   {
+    "name": "prevLow",
+    "type": "d"
+   },
+   {
+    "name": "headTilt",
+    "type": "d"
+   },
+   {
+    "name": "wTilt",
+    "type": "d"
+   },
+   {
+    "name": "wLean",
+    "type": "d"
+   },
+   {
+    "name": "facing",
+    "type": "d"
+   },
+   {
+    "name": "finMood",
+    "type": "d"
+   },
+   {
+    "name": "tailMood",
+    "type": "d"
+   },
+   {
+    "name": "wagAmp",
+    "type": "d"
+   },
+   {
+    "name": "sitK",
+    "type": "d"
+   },
+   {
+    "name": "walkK",
+    "type": "d"
+   },
+   {
+    "name": "runK",
+    "type": "d"
+   },
+   {
+    "name": "swingK",
+    "type": "d"
+   },
+   {
+    "name": "browNow",
+    "type": "[2[4d]]"
+   },
+   {
+    "name": "browOver",
+    "type": "d"
+   },
+   {
+    "name": "creaseDrop",
+    "type": "[2d]"
+   },
+   {
+    "name": "creaseA",
+    "type": "d"
+   },
+   {
+    "name": "prevLook",
+    "type": "[2d]"
+   },
+   {
+    "name": "prevShut",
+    "type": "d"
+   },
+   {
+    "name": "hlScale",
+    "type": "d"
+   },
+   {
+    "name": "hlQuiver",
+    "type": "d"
+   },
+   {
+    "name": "hlAlpha",
+    "type": "d"
+   },
+   {
+    "name": "hasT",
+    "type": "B"
+   },
+   {
+    "name": "hasLook",
+    "type": "B"
+   },
+   {
+    "name": "deformersDirty",
+    "type": "B"
+   },
+   {
+    "name": "ballAnchored",
+    "type": "B"
+   },
+   {
+    "name": "ballLastT",
+    "type": "d"
+   },
+   {
+    "name": "ballAnchor",
+    "type": "{?=\"x\"d\"y\"d\"vx\"d\"vy\"d}"
+   },
+   {
+    "name": "ballHandShift",
+    "type": "{CGPoint=\"x\"d\"y\"d}"
+   },
+   {
+    "name": "_motion",
+    "type": "@\"WNMotion\""
+   },
+   {
+    "name": "_model",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_sourceModel",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_tables",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_positions",
+    "type": "@\"NSData\""
+   },
+   {
+    "name": "_alpha",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_order",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_scheme",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_outfit",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_highlight",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_toyBall",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_springs",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_rot",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_warps",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_rootWas",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_pivots",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_outfitInfo",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_compiledDeformers",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_localVertices",
+    "type": "@\"NSData\""
+   }
+  ]
+ },
+ "WNPainter": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_darkAppearance",
+    "type": "B"
+   },
+   {
+    "name": "_url",
+    "type": "@\"NSURL\""
+   },
+   {
+    "name": "_images",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_rig",
+    "type": "@\"WNLiveRig\""
+   },
+   {
+    "name": "_schemeInfo",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_eyeContexts",
+    "type": "@\"NSMutableDictionary\""
+   }
+  ]
+ },
+ "WNMesh": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_multiply",
+    "type": "B"
+   },
+   {
+    "name": "_positionOffset",
+    "type": "Q"
+   },
+   {
+    "name": "_indexCount",
+    "type": "Q"
+   },
+   {
+    "name": "_uv",
+    "type": "@\"<MTLBuffer>\""
+   },
+   {
+    "name": "_indices",
+    "type": "@\"<MTLBuffer>\""
+   },
+   {
+    "name": "_texture",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_hitIndices",
+    "type": "@\"NSData\""
+   }
+  ]
+ },
+ "WNClip": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_info",
+    "type": "@\"NSDictionary\""
+   },
+   {
+    "name": "_positions",
+    "type": "@\"NSData\""
+   },
+   {
+    "name": "_meshes",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_positionBuffer",
+    "type": "@\"<MTLBuffer>\""
+   },
+   {
+    "name": "_backgroundPositions",
+    "type": "@\"<MTLBuffer>\""
+   }
+  ]
+ },
+ "WNUploadSurface": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "context",
+    "type": "^{CGContext=}"
+   },
+   {
+    "name": "_pixels",
+    "type": "@\"NSMutableData\""
+   },
+   {
+    "name": "_texture",
+    "type": "@\"<MTLTexture>\""
+   },
+   {
+    "name": "_quadPositions",
+    "type": "@\"<MTLBuffer>\""
+   },
+   {
+    "name": "_paintKey",
+    "type": "@"
+   },
+   {
+    "name": "_paintRig",
+    "type": "@\"WNLiveRig\""
+   }
+  ]
+ },
+ "WNGlowSurface": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_silhouette",
+    "type": "@\"<MTLTexture>\""
+   },
+   {
+    "name": "_blurred",
+    "type": "@\"<MTLTexture>\""
+   },
+   {
+    "name": "_positions",
+    "type": "@\"<MTLBuffer>\""
+   },
+   {
+    "name": "_stageRect",
+    "type": "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}"
+   }
+  ]
+ },
+ "WNRenderer": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_interactionPath",
+    "type": "^{CGPath=}"
+   },
+   {
+    "name": "_playing",
+    "type": "B"
+   },
+   {
+    "name": "_interactive",
+    "type": "B"
+   },
+   {
+    "name": "_responsiveInteraction",
+    "type": "B"
+   },
+   {
+    "name": "_darkAppearance",
+    "type": "B"
+   },
+   {
+    "name": "_didSubmitFrame",
+    "type": "B"
+   },
+   {
+    "name": "_buildsInteractionPath",
+    "type": "B"
+   },
+   {
+    "name": "_glowAlpha",
+    "type": "f"
+   },
+   {
+    "name": "_device",
+    "type": "@\"<MTLDevice>\""
+   },
+   {
+    "name": "_catalog",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_frameIndex",
+    "type": "q"
+   },
+   {
+    "name": "_simulationFPS",
+    "type": "q"
+   },
+   {
+    "name": "_presentationFPS",
+    "type": "q"
+   },
+   {
+    "name": "_liveRig",
+    "type": "@\"WNLiveRig\""
+   },
+   {
+    "name": "_resourceURL",
+    "type": "@\"NSURL\""
+   },
+   {
+    "name": "_queue",
+    "type": "@\"<MTLCommandQueue>\""
+   },
+   {
+    "name": "_normalPipeline",
+    "type": "@\"<MTLRenderPipelineState>\""
+   },
+   {
+    "name": "_multiplyPipeline",
+    "type": "@\"<MTLRenderPipelineState>\""
+   },
+   {
+    "name": "_silhouettePipeline",
+    "type": "@\"<MTLRenderPipelineState>\""
+   },
+   {
+    "name": "_sampler",
+    "type": "@\"<MTLSamplerState>\""
+   },
+   {
+    "name": "_loader",
+    "type": "@\"MTKTextureLoader\""
+   },
+   {
+    "name": "_textures",
+    "type": "@\"NSCache\""
+   },
+   {
+    "name": "_liveTextures",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_failedTextures",
+    "type": "@\"NSMutableSet\""
+   },
+   {
+    "name": "_hitTextures",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_current",
+    "type": "@\"WNClip\""
+   },
+   {
+    "name": "_quad",
+    "type": "@\"WNMesh\""
+   },
+   {
+    "name": "_quadPositions",
+    "type": "@\"<MTLBuffer>\""
+   },
+   {
+    "name": "_lastFrameAt",
+    "type": "d"
+   },
+   {
+    "name": "_elapsed",
+    "type": "d"
+   },
+   {
+    "name": "_liveAccumulator",
+    "type": "d"
+   },
+   {
+    "name": "_painter",
+    "type": "@\"WNPainter\""
+   },
+   {
+    "name": "_liveClip",
+    "type": "@\"WNClip\""
+   },
+   {
+    "name": "_performanceSamples",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_lastDiagnosticWrite",
+    "type": "d"
+   },
+   {
+    "name": "_diagnosticsQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_uploadSurfaces",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_frameSlots",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_livePositionBuffers",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_toyPositionBuffers",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_liveTint",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_glowBlur",
+    "type": "@\"MPSImageGaussianBlur\""
+   },
+   {
+    "name": "_glowSurfaces",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_uploadFrame",
+    "type": "Q"
+   },
+   {
+    "name": "_multisampleTargets",
+    "type": "@\"NSMutableDictionary\""
+   },
+   {
+    "name": "_offset",
+    "type": "{CGPoint=\"x\"d\"y\"d}"
+   },
+   {
+    "name": "_stageSize",
+    "type": "{CGSize=\"width\"d\"height\"d}"
+   },
+   {
+    "name": "_glowTint",
+    "type": "?"
+   }
+  ]
+ },
+ "WNHitMask": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_bounds",
+    "type": "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}"
+   },
+   {
+    "name": "_clip",
+    "type": "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}"
+   },
+   {
+    "name": "_cell",
+    "type": "d"
+   },
+   {
+    "name": "_w",
+    "type": "Q"
+   },
+   {
+    "name": "_h",
+    "type": "Q"
+   },
+   {
+    "name": "_clipX",
+    "type": "[3f]"
+   },
+   {
+    "name": "_clipY",
+    "type": "[3f]"
+   },
+   {
+    "name": "_pixels",
+    "type": "@\"NSMutableData\""
+   }
+  ]
+ },
+ "PDVoiceTextReveal": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_hasResultTime",
+    "type": "B"
+   },
+   {
+    "name": "_displayedText",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_nextAdvanceTime",
+    "type": "d"
+   },
+   {
+    "name": "_targetText",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_pendingCorrection",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_boundaries",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_speedSamples",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_growthIntervals",
+    "type": "@\"NSMutableArray\""
+   },
+   {
+    "name": "_cumulativeAddedCount",
+    "type": "Q"
+   },
+   {
+    "name": "_characterInterval",
+    "type": "d"
+   },
+   {
+    "name": "_lastResultTime",
+    "type": "d"
+   },
+   {
+    "name": "_elapsed",
+    "type": "d"
+   },
+   {
+    "name": "_lastGrowthTime",
+    "type": "d"
+   },
+   {
+    "name": "_typingAnchor",
+    "type": "d"
+   }
+  ]
+ },
+ "PDKeyboardMonitor": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_hooked",
+    "type": "B"
+   },
+   {
+    "name": "_changeHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_state",
+    "type": "{?=\"visible\"B\"height\"d\"orientation\"q}"
+   }
+  ]
+ },
+ "PDDeviceNativeExecutor": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDDeviceTools": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_inFlight",
+    "type": "B"
+   },
+   {
+    "name": "_prepareHandler",
+    "type": "@?"
+   },
+   {
+    "name": "_queue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_executor",
+    "type": "@\"PDDeviceNativeExecutor\""
+   },
+   {
+    "name": "_generation",
+    "type": "Q"
+   }
+  ]
+ },
+ "PDDeviceAXScope": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_closed",
+    "type": "B"
+   },
+   {
+    "name": "_changed",
+    "type": "B"
+   },
+   {
+    "name": "_ready",
+    "type": "B"
+   },
+   {
+    "name": "_readState",
+    "type": "@?"
+   },
+   {
+    "name": "_writeState",
+    "type": "@?"
+   },
+   {
+    "name": "_markRestore",
+    "type": "@?"
+   }
+  ]
+ },
+ "PDNative_MCPLogger": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_IOSMCPHIDManager": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_hidClient",
+    "type": "^{__IOHIDEventSystemClient=}"
+   },
+   {
+    "name": "_hidQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_screenScale",
+    "type": "d"
+   },
+   {
+    "name": "_screenWidth",
+    "type": "d"
+   },
+   {
+    "name": "_screenHeight",
+    "type": "d"
+   }
+  ]
+ },
+ "PDNative_ScreenManager": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_ClipboardManager": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_AppManager": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_AccessibilityManager": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_axQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   },
+   {
+    "name": "_queryInFlight",
+    "type": "B"
+   },
+   {
+    "name": "_axAttributeBridge",
+    "type": "@\"PDNative_MCPAXAttributeBridge\""
+   },
+   {
+    "name": "_axNodeSource",
+    "type": "@\"PDNative_MCPAXNodeSource\""
+   },
+   {
+    "name": "_contextResolver",
+    "type": "@\"PDNative_MCPAXRemoteContextResolver\""
+   },
+   {
+    "name": "_uiElementSerializer",
+    "type": "@\"PDNative_MCPUIElementSerializer\""
+   },
+   {
+    "name": "_uiElementsFacade",
+    "type": "@\"PDNative_MCPUIElementsFacade\""
+   }
+  ]
+ },
+ "PDNative_TextInputManager": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_hidClient",
+    "type": "^{__IOHIDEventSystemClient=}"
+   },
+   {
+    "name": "_inputQueue",
+    "type": "@\"NSObject<OS_dispatch_queue>\""
+   }
+  ]
+ },
+ "PDNative_MCPAXQueryContext": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_pid",
+    "type": "i"
+   },
+   {
+    "name": "_contextId",
+    "type": "I"
+   },
+   {
+    "name": "_displayId",
+    "type": "I"
+   },
+   {
+    "name": "_bundleId",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_processName",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_sceneIdentifier",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_resolverStrategy",
+    "type": "@\"NSString\""
+   },
+   {
+    "name": "_resolutionTrace",
+    "type": "@\"NSArray\""
+   },
+   {
+    "name": "_metadata",
+    "type": "@\"NSDictionary\""
+   }
+  ]
+ },
+ "PDNative_MCPAXRemoteContextResolver": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_MCPUIElementSerializer": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_MCPUIElementsFacade": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_contextResolver",
+    "type": "@\"PDNative_MCPAXRemoteContextResolver\""
+   },
+   {
+    "name": "_serializer",
+    "type": "@\"PDNative_MCPUIElementSerializer\""
+   },
+   {
+    "name": "_directElementProvider",
+    "type": "@?"
+   }
+  ]
+ },
+ "PDNative_MCPAXAttributeBridge": {
+  "superclass": "",
+  "ivars": []
+ },
+ "PDNative_MCPAXNodeSource": {
+  "superclass": "",
+  "ivars": [
+   {
+    "name": "_queryDeadline",
+    "type": "d"
+   },
+   {
+    "name": "_attributeBridge",
+    "type": "@\"PDNative_MCPAXAttributeBridge\""
+   }
+  ]
+ }
+}
