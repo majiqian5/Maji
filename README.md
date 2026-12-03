@@ -30,7 +30,7 @@
 
 ```bash
 # 传到手机后用 dpkg 安装（最稳，绕过 Sileo 依赖校验）
-dpkg -i /路径/com.yourname.petdfymenoplus_0.0.6_iphoneos-arm64.deb
+dpkg -i /路径/com.yourname.petdfymenoplus_0.0.7_iphoneos-arm64.deb
 
 # 注销 SpringBoard 让注入生效
 killall -9 SpringBoard
