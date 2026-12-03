@@ -1,9 +1,0 @@
-Package: com.yourname.petdfymenoplus
-Name: PetDFY Menu Plus
-Version: 0.2.0
-Architecture: iphoneos-arm64
-Description: PetDFY(大肥鱼) 长按桌宠弹偏好菜单 — 声音/配色/自主活动/手势/大小/主题/显隐/清历史。
-Maintainer: YourName
-Author: YourName
-Section: Tweaks
-Depends: mobilesubstrate, com.rein.petdfyvoice
