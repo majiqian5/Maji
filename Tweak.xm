@@ -185,6 +185,26 @@ static Class PDFindHoverOwner(void) {
     return found;
 }
 
+// 遍历本体 hover 面板按钮数组，dump 每个按钮的 identifier/title/action（采集用）
+static void PDDumpHoverButtons(id overlay) {
+    if (!overlay) { PDLogLine(@"[dump] overlay 为空，未取到面板"); return; }
+    NSArray *btns = PDKVCGet(overlay, @"_hoverButtons");
+    NSArray *acts = PDKVCGet(overlay, @"_hoverActions");
+    PDLogLine([NSString stringWithFormat:@"[dump] _hoverButtons count=%lu _hoverActions count=%lu",
+               (unsigned long)btns.count, (unsigned long)acts.count]);
+    for (NSUInteger i = 0; i < btns.count; i++) {
+        id b = btns[i];
+        NSString *aid = [b respondsToSelector:@selector(accessibilityIdentifier)]
+                        ? [b accessibilityIdentifier] : nil;
+        NSString *title = [b respondsToSelector:@selector(titleForState:)]
+                        ? [b titleForState:0] : nil;
+        id act = i < acts.count ? acts[i] : nil;
+        PDLogLine([NSString stringWithFormat:@"[dump] #%lu btnClass=%@ identifier=%@ title=%@ action=%@",
+                   (unsigned long)i, NSStringFromClass([b class]), aid ?: @"nil",
+                   title ?: @"nil", act ? [act description] : @"nil"]);
+    }
+}
+
 // ========================== 设备工具统一入口 executeTool:arguments:completion: ==========================
 static void PDExecTool(NSString *tool, NSDictionary *args) {
     id tools = PDTools();
@@ -213,6 +233,10 @@ static void PDExecTool(NSString *tool, NSDictionary *args) {
     }
 }
 
+// 前向声明：日志/落盘助手定义在文件尾部探测段
+static void PDWriteProbeMarker(NSString *msg);
+static void PDLogLine(NSString *line);
+
 // ============================================================
 // hook: hoverPressed: —— 拦截动作并分发
 // ============================================================
@@ -224,22 +248,30 @@ static BOOL PDActionRecognized(NSString *act) {
 %hook PDOverlayController
 - (void)hoverPressed:(id)sender {
     sOverlay = self;
-    NSString *act = [sender respondsToSelector:@selector(accessibilityIdentifier)]
+    NSString *aid = [sender respondsToSelector:@selector(accessibilityIdentifier)]
                     ? [sender accessibilityIdentifier] : nil;
-    if (PDActionRecognized(act)) { PDHandleAction(act, self); return; }
+    NSString *title = [sender respondsToSelector:@selector(titleForState:)]
+                    ? [sender titleForState:0] : nil;
+    PDLogLine([NSString stringWithFormat:@"[hoverPressed] senderClass=%@ identifier=%@ title=%@",
+               NSStringFromClass([sender class]), aid ?: @"nil", title ?: @"nil"]);
+    if (PDActionRecognized(aid)) { PDHandleAction(aid, self); return; }
     %orig;
 }
-%end
 
-%hook PDPetView
-- (void)hoverPressed:(id)sender {
-    NSString *act = [sender respondsToSelector:@selector(accessibilityIdentifier)]
-                    ? [sender accessibilityIdentifier] : nil;
-    if (PDActionRecognized(act)) {
-        PDHandleAction(act, PDOverlay() ?: self);
-        return;
-    }
-    %orig;
+// 采集本体构建按钮时传入的 icon/label/action，以及返回按钮的 identifier/title
+- (id)hoverIcon:(id)icon label:(id)label action:(id)action {
+    id btn = %orig;
+    NSString *btnAid = [btn respondsToSelector:@selector(accessibilityIdentifier)]
+                    ? [btn accessibilityIdentifier] : nil;
+    NSString *btnTitle = [btn respondsToSelector:@selector(titleForState:)]
+                    ? [btn titleForState:0] : nil;
+    PDLogLine([NSString stringWithFormat:@"[hoverIcon] icon=%@ label=%@ action=%@ | btnClass=%@ identifier=%@ title=%@",
+               icon ? [icon description] : @"nil",
+               label ? [label description] : @"nil",
+               action ? [action description] : @"nil",
+               btn ? NSStringFromClass([btn class]) : @"nil",
+               btnAid ?: @"nil", btnTitle ?: @"nil"]);
+    return btn;
 }
 %end
 
@@ -610,5 +642,11 @@ static void PDProbeIvar(Class cls, NSString *ivarName) {
         PDProbeIvar(svc, @"_mutableHistory");
         PDLogLine(@"=== 探测结束 ===");
         PDWriteProbeMarker(@"probe finished");
+
+        // 延迟遍历面板按钮数组，采集 identifier/title/action（面板启动后才存在）
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3.0 * NSEC_PER_SEC)),
+                       dispatch_get_main_queue(), ^{
+            PDDumpHoverButtons(sOverlay ?: PDOverlay());
+        });
     }
 }
